@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed. Not yet implemented.
+Accepted and implemented.
 
 ## Context
 
@@ -32,7 +32,8 @@ Add `todo` as a new `DataType` instance, in the `data` namespace (alongside `obs
 ### Not required
 
 - No changes to `@comapeo/ipc` — it's a generic, reflection-based RPC proxy (`rpc-reflector`) with no hardcoded type list; `get todo()` is picked up automatically once it exists on `MapeoProject`.
-- No `dist/` commit needed here (unlike the `comapeo-schema` fork) — this package's runtime entry (`src/index.js`) is plain source JS, not a build artifact. Only its `.d.ts` type declarations would be missing without a build, which is an acceptable gap for this fork.
+- No JS build-artifact commit needed — this package's runtime entry (`src/index.js`) is plain source JS, not a build artifact.
+- **Correction, found while implementing `comapeo-core-react`:** this ADR originally judged missing `dist/*.d.ts` type declarations an "acceptable gap." That was wrong — `comapeo-core-react` type-checks against this package as a git dependency and has no way to build these types itself, so every import from `@comapeo/core` failed with `TS7016: Could not find a declaration file`. Fixed by running `npm run build:types` (declaration-only, no JS output) and committing `dist/` with a `!/dist` exception in `.gitignore`, same pattern as `comapeo-schema`.
 - No RPC/wire protocol version bump — unknown `dataTypeId`s are silently skipped by `IndexWriter.batch()` on older peers that haven't upgraded yet (verified in `src/index-writer/index.js`), and sync replicates per-namespace, not per-doc-type. An old peer just won't index `todo` docs until it upgrades; it won't break.
 
 ### Deferred / optional

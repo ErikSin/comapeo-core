@@ -5,6 +5,12 @@ coverage
 tmp
 proto/build
 /dist
+# Exception for this fork: dist/ (declaration files only — build:types is
+# emitDeclarationOnly) is committed deliberately, since downstream forks
+# (comapeo-core-react) type-check against this package as a git dependency
+# and have no way to build these types themselves. See
+# docs/adr/0001-add-todo-data-type.md.
+!/dist
 !/drizzle/**/*.sql
 .eslintcache
 docs/api/html/*

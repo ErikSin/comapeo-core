@@ -1,0 +1,1 @@
+{"version":3,"file":"random-access-file-pool.d.ts","sourceRoot":"","sources":["../../src/core-manager/random-access-file-pool.js"],"names":[],"mappings":"AAAA;;;;GAIG;AACH;IACE,oEAAoE;IACpE,qBADY,MAAM,EAKjB;IAHC,gBAAsB;IACtB,gDAAgD;IAChD,QADW,GAAG,CAAC,OAAO,oBAAoB,CAAC,CAAC,CACrB;IAGzB,iDAAiD;IACjD,gBADY,OAAO,oBAAoB,CAAC,QAUvC;IAED,iDAAiD;IACjD,kBADY,OAAO,oBAAoB,CAAC,QAGvC;CACF"}
